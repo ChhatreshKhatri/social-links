@@ -4,8 +4,8 @@
   "description": "Chhatresh Khatri Social Links. The webpage will feature links to various social media profiles and websites.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#0f1117",
+  "background_color": "#0f1117",
   "icons": [
     {
       "src": "https://cdn.chhatreshkhatri.com/icons/icon.svg",
