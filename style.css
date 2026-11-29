@@ -4,6 +4,7 @@
   --bg-card-hover: rgba(255, 255, 255, 0.88);
   --bg-badge: rgba(15, 23, 42, 0.06);
   --dot-color: rgba(15, 23, 42, 0.06);
+  --dot-active-color: rgba(59, 130, 246, 0.45);
   --border-card: rgba(0, 0, 0, 0.08);
   --border-hover: rgba(59, 130, 246, 0.45);
   --text-primary: #0f172a;
@@ -24,6 +25,7 @@ html.dark {
   --bg-card-hover: rgba(15, 17, 23, 0.88);
   --bg-badge: rgba(255, 255, 255, 0.08);
   --dot-color: rgba(255, 255, 255, 0.05);
+  --dot-active-color: rgba(56, 189, 248, 0.45);
   --border-card: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(59, 130, 246, 0.45);
   --text-primary: #f8fafc;
@@ -56,8 +58,6 @@ html.dark {
 body {
   min-height: 100dvh;
   background-color: var(--bg-base);
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--text-primary);
   transition: background-color 300ms ease-out, color 300ms ease-out;
   display: flex;
@@ -76,6 +76,33 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+}
+
+.bg-dots-base,
+.bg-dots-interactive {
+  position: absolute;
+  inset: 0;
+  background-size: 24px 24px;
+}
+
+.bg-dots-base {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+}
+
+.bg-dots-interactive {
+  background-image: radial-gradient(var(--dot-active-color) 1.35px, transparent 1.35px);
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    260px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  opacity: var(--bg-dots-opacity, 0);
+  transition: opacity 300ms ease-out;
 }
 
 .aurora-glow-1 {
@@ -489,6 +516,17 @@ html:not(.dark) .link-icon-github {
   transition: color 300ms ease-out, transform 200ms ease-out;
 }
 
+.external-link-icon {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url("https://cdn.chhatreshkhatri.com/icons/external-link.svg") center / contain no-repeat;
+  mask: url("https://cdn.chhatreshkhatri.com/icons/external-link.svg") center / contain no-repeat;
+}
+
 .link-card:hover .link-trailing {
   color: var(--brand-primary);
   transform: translateX(2px);
@@ -541,5 +579,9 @@ html:not(.dark) .link-icon-github {
   .link-card:hover,
   .cta-pill:hover {
     transform: none;
+  }
+
+  .bg-dots-interactive {
+    display: none;
   }
 }
