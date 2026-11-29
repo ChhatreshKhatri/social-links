@@ -3,8 +3,8 @@
   --bg-card: rgba(255, 255, 255, 0.6);
   --bg-card-hover: rgba(255, 255, 255, 0.88);
   --bg-badge: rgba(15, 23, 42, 0.06);
-  --dot-color: rgba(15, 23, 42, 0.08);
-  --dot-active-color: rgba(59, 130, 246, 0.6);
+  --dot-color: rgba(15, 23, 42, 0.06);
+  --dot-active-color: rgba(59, 130, 246, 0.45);
   --border-card: rgba(0, 0, 0, 0.08);
   --border-hover: rgba(59, 130, 246, 0.45);
   --text-primary: #0f172a;
@@ -24,8 +24,8 @@ html.dark {
   --bg-card: rgba(8, 9, 13, 0.65);
   --bg-card-hover: rgba(15, 17, 23, 0.88);
   --bg-badge: rgba(255, 255, 255, 0.08);
-  --dot-color: rgba(255, 255, 255, 0.06);
-  --dot-active-color: rgba(56, 189, 248, 0.6);
+  --dot-color: rgba(255, 255, 255, 0.05);
+  --dot-active-color: rgba(56, 189, 248, 0.45);
   --border-card: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(59, 130, 246, 0.45);
   --text-primary: #f8fafc;
@@ -90,14 +90,14 @@ body {
 }
 
 .bg-dots-interactive {
-  background-image: radial-gradient(var(--dot-active-color) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(var(--dot-active-color) 1.35px, transparent 1.35px);
   -webkit-mask-image: radial-gradient(
-    280px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    260px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
     #000 0%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    280px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    260px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
     #000 0%,
     transparent 100%
   );
@@ -251,15 +251,7 @@ html.dark .theme-icon-moon {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
-  --mouse-x: 50%;
-  --mouse-y: 50%;
   transition: background-color 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
-}
-
-.profile-card > * {
-  position: relative;
-  z-index: 1;
 }
 
 .avatar-wrap {
@@ -429,38 +421,10 @@ html.dark .theme-icon-moon {
   opacity: 0;
   pointer-events: none;
   transition: opacity 300ms ease-out;
-  z-index: 0;
-}
-
-.spotlight-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: radial-gradient(var(--dot-active-color) 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(
-    220px circle at var(--mouse-x) var(--mouse-y),
-    #000 0%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    220px circle at var(--mouse-x) var(--mouse-y),
-    #000 0%,
-    transparent 100%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 300ms ease-out;
-  z-index: 0;
 }
 
 .spotlight-card:hover::before {
   opacity: 1;
-}
-
-.spotlight-card:hover::after {
-  opacity: 0.7;
 }
 
 .link-card:hover {
@@ -475,8 +439,6 @@ html.dark .theme-icon-moon {
 }
 
 .link-left {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -544,8 +506,6 @@ html:not(.dark) .link-icon-github {
 }
 
 .link-trailing {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -621,8 +581,7 @@ html:not(.dark) .link-icon-github {
     transform: none;
   }
 
-  .bg-dots-interactive,
-  .spotlight-card::after {
+  .bg-dots-interactive {
     display: none;
   }
 }
