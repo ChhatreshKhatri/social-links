@@ -1,12 +1,6 @@
 # 🌐 Social Links Webpage
 
-This is a simple webpage made using html & css that showcases links to various social profiles.
-
-<div align="center">
-<a href="https://links.chhatreshkhatri.com/">
-  <img src="./assets/webpage.jpeg" width="99%"></a>
-
-</div>
+This is a simple webpage made using html & css that showcases links to various social profiles at [links.chhatreshkhatri.com](https://links.chhatreshkhatri.com/).
 
 
 ## 🧷 Share My Portfolio
